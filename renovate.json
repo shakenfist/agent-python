@@ -1,17 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "gitAuthor": "shakenfist-bot <bot@shakenfist.com>",
-  "dependencyDashboard": true,
-  "assignees": [
-    "mikalstill"
+  "extends": [
+    "local>shakenfist/development:renovate-fleet"
   ],
-  "schedule": [
-    "after 9pm"
-  ],
-  "pre-commit": {
-    "description": "Renovate's pre-commit manager is opt-in. Without this the hook revisions in .pre-commit-config.yaml are the one dependency file nobody is watching.",
-    "enabled": true
-  },
   "constraints": {
     "python": ">=3.8"
   },
@@ -25,17 +16,6 @@
         "/^googleapis-common-protos/",
         "/^protobuf/"
       ]
-    },
-    {
-      "description": "Automatically merge minor and patch-level updates",
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "digest"
-      ],
-      "automerge": false
     }
-  ],
-  "minimumReleaseAge": "3 days",
-  "rollbackPrs": true
+  ]
 }
