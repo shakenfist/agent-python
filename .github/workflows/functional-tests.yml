@@ -123,6 +123,40 @@ jobs:
         with:
           fetch-depth: 0
 
+      # The source size ratchet, from shakenfist/development's
+      # templates/source-size-ratchet/. A step in this job rather than
+      # the standalone job that template ships, which is for
+      # repositories giving every pre-commit hook a CI job of its own.
+      # These sanity checks were deliberately combined to reduce runner
+      # churn, and a job of its own would have to be named in both
+      # merge gates' needs: lists -- which, being fork-guarded, would
+      # also make the two gates' jq expressions disagree about a
+      # skip, the one thing the comment on can_enqueue asks us not to
+      # do. As a step here it gates merges already, because
+      # sanity_checks is in both lists. It runs before the virtual
+      # environments below because it needs nothing but the checkout
+      # and python3, and takes under a second.
+      #
+      # Deliberately not fork-guarded, unlike the template's job. This
+      # job already runs a fork's own tox configuration on this pool,
+      # so the boundary here is the ephemeral virtual machine, the
+      # contents: read token and GitHub's fork workflow approval rather
+      # than a condition in a file the pull request can edit. The
+      # template's guard buys nothing extra here and would cost the
+      # verdict on every fork pull request.
+      #
+      # -I (isolated mode) keeps tools/ off sys.path, so a module a
+      # pull request plants there -- a tools/fnmatch.py, say -- cannot
+      # shadow the standard library and run inside the check. No path
+      # filter of its own beyond check_paths, for the same reason the
+      # pre-commit hook is always_run: any source file, the baseline or
+      # the exclude file can change the verdict, and all of those are
+      # inside the code filter rather than under docs/, which holds no
+      # source file.
+      - name: Check source files against the baseline
+        timeout-minutes: 5
+        run: python3 -I tools/source-size-ratchet.py
+
       - name: Upgrade base test tools
         timeout-minutes: 5
         run: |
