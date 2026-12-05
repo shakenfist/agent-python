@@ -105,6 +105,8 @@ for the logger it creates, and `main.configure_logging()` (run
 from `cli()`, never at import) gives the root logger a handler
 so dependencies' records are not dropped.
 
+## Linting and merging
+
 Run `pre-commit install` once per clone; actionlint, shellcheck,
 skillsaw and the source size ratchet also run in CI. See the
 Continuous Integration section of

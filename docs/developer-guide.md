@@ -49,9 +49,9 @@ tox -ecover
 Pull requests to `develop`, and merge queue entries, run
 `.github/workflows/functional-tests.yml`. Its `sanity_checks` job
 (the source size ratchet, flake8, a dependency install check, unit
-tests and coverage) runs on an ephemeral VM runner, so a `check_paths` job skips it when a change
-touches nothing outside `docs/`. The automated reviewer still runs on
-those pull requests. Commenting
+tests and coverage) runs on an ephemeral VM runner, so a `check_paths`
+job skips it when a change touches nothing outside `docs/`. The
+automated reviewer still runs on those pull requests. Commenting
 `@shakenfist-bot please retest` re-runs the workflow by dispatch, which
 always runs the full set.
 
@@ -119,6 +119,20 @@ tools/source-size-ratchet.py --update` when you want the baseline
 tightened; it lowers entries and drops files, and never raises or adds
 one. `--init` is for adoption only -- run later it silently accepts
 whatever has grown since, which is the drift the tool exists to stop.
+
+Not every long file is a review unit. The tool itself skips the
+generated shapes that are nobody's review unit anywhere -- protobuf
+stubs and minified bundles -- so this repository's `*_pb2.py` and
+`*_pb2_grpc.py` need no help from us. Anything else generated or
+vendored goes in an optional `tools/source-size-exclude`, one glob per
+line, matched against the repository-relative path and anchored at the
+repository root unlike `.gitignore`: `vendor/` excludes `vendor/x.py`
+but not `sub/vendor/x.py`, for which write `*/vendor/`. A pattern
+naming a directory excludes the whole tree beneath it. Give every line
+a comment saying why that tree is not reviewed here. That file does
+not exist in this repository yet. Reach for it rather than a baseline
+entry when a file is machine output: the baseline is the conspicuous
+escape hatch for hand-written source that is genuinely too long.
 
 The baseline here is currently empty: no source file in this
 repository is over the threshold, and the file is kept with its header
