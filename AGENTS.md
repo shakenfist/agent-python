@@ -105,9 +105,20 @@ for the logger it creates, and `main.configure_logging()` (run
 from `cli()`, never at import) gives the root logger a handler
 so dependencies' records are not dropped.
 
-Run `pre-commit install` once per clone; actionlint, shellcheck
-and skillsaw also run in CI. See the Continuous Integration
-section of [docs/developer-guide.md](docs/developer-guide.md).
+## Linting and merging
+
+Run `pre-commit install` once per clone; actionlint, shellcheck,
+skillsaw and the source size ratchet also run in CI. See the
+Continuous Integration section of
+[docs/developer-guide.md](docs/developer-guide.md).
+
+No source file may grow past its entry in
+`tools/source-size-baseline`, and no new one may cross 1,500 lines
+without an entry. When a change has a good reason to do either, raise
+or add the entry by hand in the same pull request and say in the
+description why the file should grow rather than split. Never edit
+`tools/source-size-ratchet.py`: it is a byte-identical copy of
+shakenfist/development's template, and changes belong there.
 
 Changes merge to `develop` through the merge queue, never around
 it: a release tag is only accepted on a commit whose queue run

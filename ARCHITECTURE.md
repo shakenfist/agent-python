@@ -32,12 +32,14 @@ shakenfist_agent/
         test_main.py     # Unit tests for CLI logging setup
 
 tools/
-    flake8wrap.sh        # flake8 over the files changed in HEAD
-    gitleaks-scan.sh     # Credential scan with a positive control
+    flake8wrap.sh            # flake8 over the files changed in HEAD
+    gitleaks-scan.sh         # Credential scan with a positive control
+    source-size-ratchet.py   # Source files vs the size baseline
+    source-size-baseline     # Source files over 1,500 lines
 
 pyproject.toml           # Build config (setuptools + setuptools_scm)
 tox.ini                  # Test runner configuration
-.pre-commit-config.yaml  # actionlint, shellcheck, skillsaw
+.pre-commit-config.yaml  # actionlint, shellcheck, skillsaw, size ratchet
 
 .github/
     workflows/
