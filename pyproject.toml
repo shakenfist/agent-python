@@ -31,6 +31,7 @@ dependencies = [
 [project.urls]
 "Homepage" = "https://shakenfist.com"
 "Bug Tracker" = "https://github.com/shakenfist/agent-python/issues"
+"Commercial support" = "https://mach33labs.com/work-with-us/"
 
 [project.scripts]
 sf-agent = "shakenfist_agent.main:cli"
