@@ -116,9 +116,10 @@ No source file may grow past its entry in
 `tools/source-size-baseline`, and no new one may cross 1,500 lines
 without an entry. When a change has a good reason to do either, raise
 or add the entry by hand in the same pull request and say in the
-description why the file should grow rather than split. Comment
-blocks over 15 lines are only reported, not enforced, until a
-`tools/comment-block-baseline` is adopted; see the developer guide.
+description why the file should grow rather than split. A comment
+block over 15 lines is ratcheted the same way, against
+`tools/comment-block-baseline`: lengthening or adding one fails the
+hook until its entry is raised by hand; see the developer guide.
 Never edit
 `tools/source-size-ratchet.py`: it is a byte-identical copy of
 shakenfist/development's template, and changes belong there.
