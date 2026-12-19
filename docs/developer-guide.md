@@ -142,7 +142,8 @@ where it will be edited.
 
 The tool also ratchets line-comment blocks longer than 15 lines, as a
 total and a longest block per file, against `tools/comment-block-baseline`
-with exclusions in `tools/comment-block-exclude` (none are needed here).
+with exclusions in `tools/comment-block-exclude`, which holds the
+byte-identical copies of shakenfist/development templates, whose comments can only change in the template.
 That half is enforced: lengthening a block, or adding one, fails the
 run until the file's baseline entry is raised by hand, with the reason
 in the pull request description. The baseline was written from the
