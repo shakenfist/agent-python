@@ -36,6 +36,8 @@ tools/
     gitleaks-scan.sh         # Credential scan with a positive control
     source-size-ratchet.py   # Source files vs the size baseline
     source-size-baseline     # Source files over 1,500 lines
+    comment-block-baseline   # Files with a comment block over 15 lines
+    comment-block-exclude    # Files the comment pass does not measure
 
 pyproject.toml           # Build config (setuptools + setuptools_scm)
 tox.ini                  # Test runner configuration
