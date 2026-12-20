@@ -28,8 +28,10 @@ repos:
   # templates/source-size-ratchet/. Fails when a source file already
   # over 1,500 lines grows past its entry in
   # tools/source-size-baseline, or when a new file crosses that line
-  # with no entry. Long comment blocks are ratcheted too, but only
-  # once tools/comment-block-baseline exists. The hook alone gates only commits made by somebody
+  # with no entry. Long comment blocks are ratcheted too, against
+  # tools/comment-block-baseline: lengthening one, or adding one, is a
+  # hand edit to that baseline with the reason in the pull request.
+  # The hook alone gates only commits made by somebody
   # who has hooks installed, and this repository's CI runs tox and
   # `pre-commit run skillsaw` rather than `pre-commit run
   # --all-files`, so functional-tests.yml runs the same script too --
